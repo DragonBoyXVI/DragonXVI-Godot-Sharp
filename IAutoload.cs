@@ -9,5 +9,5 @@ namespace DragonXVI.XVIGodot;
 /// </summary>
 public interface IAutoload<T> where T: Node
 {
-    public abstract static T Instance { get; set; }
+    public abstract static T Instance { get; }
 }
