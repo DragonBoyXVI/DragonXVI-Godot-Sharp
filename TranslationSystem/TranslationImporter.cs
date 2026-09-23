@@ -2,6 +2,8 @@ using System.Text.Json;
 using System.Collections.Generic;
 using Godot;
 
+//using FileAccess = Godot.FileAccess;
+
 namespace DragonXVI.XVIGodot.TranslationSystem;
 
 /// <summary>
@@ -27,7 +29,7 @@ public static class TranslationImporter
     /// <param name="dataKey">String key for the data you want.</param>
     /// <param name="locale">Optonal locale. By default it uses the current one from the <see cref="TranslationServer"/>.</param>
     /// <returns></returns>
-    public static Variant? GetExtraData( string dataKey, string? locale = null )
+    public static Variant? GetExtraData( string dataKey, string locale = null )
     {
         locale ??= TranslationServer.GetLocale();
         if ( !ExtraData.TryGetValue( locale, out var dataDict ) )
@@ -51,7 +53,7 @@ public static class TranslationImporter
     /// <param name="dict">The dict to parse into a translation.</param>
     /// <param name="extraDataDict">Return for the extra data dict. Feel free to discard this return.</param>
     /// <returns></returns>
-    public static Translation? ParseDictToTranslation( Dictionary<string, Variant> dict, out Dictionary<string, Variant>? extraDataDict )
+    public static Translation ParseDictToTranslation( Dictionary<string, Variant> dict, out Dictionary<string, Variant> extraDataDict )
     {
         if ( !dict.TryGetValue(LocaleKey, out var value) )
         {
@@ -91,18 +93,18 @@ public static class TranslationImporter
     /// </summary>
     /// <param name="filePath">Path to the file you want parsed.</param>
     /// <returns><see cref="Dictionary"/> (Csharp) of string keys and [<see cref="Variant"/>] values.</returns>
-    public static Dictionary<string, Variant>? ParseFileForDict( string filePath )
+    public static Dictionary<string, Variant> ParseFileForDict( string filePath )
     {
-        if ( !Godot.FileAccess.FileExists( filePath ) )
+        if ( !FileAccess.FileExists( filePath ) )
         {
             GD.PushError( $"Invalid file path: {filePath}" );
             return null;
         }
         
-        Godot.FileAccess? file = Godot.FileAccess.Open( filePath, Godot.FileAccess.ModeFlags.Read );
+        FileAccess file = FileAccess.Open( filePath, FileAccess.ModeFlags.Read );
         if ( file is null )
         {
-            GD.PushError( $"File open error! Path: {filePath}, Error: {Godot.FileAccess.GetOpenError()}" );
+            GD.PushError( $"File open error! Path: {filePath}, Error: {FileAccess.GetOpenError()}" );
             return null;
         }
         
@@ -110,7 +112,7 @@ public static class TranslationImporter
         file.Close();
         file.Dispose();
         
-        Dictionary<string, Variant>? parsedDict = JsonSerializer.Deserialize<Dictionary<string, Variant>>(fileString);
+        Dictionary<string, Variant> parsedDict = JsonSerializer.Deserialize<Dictionary<string, Variant>>(fileString);
         if ( parsedDict is null )
         {
             GD.PushError( $"JSON parse failed! Path: {filePath}" );
@@ -134,7 +136,7 @@ public static class TranslationImporter
             return;
         }
         
-        DirAccess? dir = DirAccess.Open( dirPath );
+        DirAccess dir = DirAccess.Open( dirPath );
         if ( dir is null )
         {
             GD.PushError($"Failded to open folder: {dirPath}, Error: {DirAccess.GetOpenError()}");

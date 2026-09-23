@@ -27,7 +27,7 @@ public abstract partial class XVITimer : Godot.Timer, IStrippedNode<XVITimer>
     /// <summary>
     /// If set, this is used for randomness instead of the global randoms.
     /// </summary>
-    public RandomNumberGenerator? Rng = null;
+    public RandomNumberGenerator Rng = null;
     
     public override void _ValidateProperty(Dictionary property)
     {

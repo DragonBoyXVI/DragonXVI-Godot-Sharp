@@ -26,7 +26,7 @@ public partial class StateMachineNode : Node{
     private readonly Dictionary<StringName, StateNode> StateCache = [];
     
     [Export]
-    private StateNode? InitialState
+    private StateNode InitialState
     {
         set
         {
@@ -35,12 +35,12 @@ public partial class StateMachineNode : Node{
         }
         get => initialState;
     }
-    private StateNode? initialState;
+    private StateNode initialState;
     /// <summary>
     /// Current state of the state machine.
     /// Use the change method to enter a new state.
     /// </summary>
-    public StateNode? CurrentState { get; protected set; }
+    public StateNode CurrentState { get; protected set; }
     
     public override string[] _GetConfigurationWarnings()
     {
@@ -92,7 +92,7 @@ public partial class StateMachineNode : Node{
     /// <param name="stateName">Name of the state to change to.</param>
     public void ChangeState( StringName stateName )
     {
-        if ( !StateCache.TryGetValue( stateName, out StateNode? state ) )
+        if ( !StateCache.TryGetValue( stateName, out StateNode state ) )
         {
             GD.PushError( $"Trying to get invalid state: {stateName}" );
             return;
