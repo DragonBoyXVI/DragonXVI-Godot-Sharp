@@ -29,7 +29,7 @@ public static class TranslationImporter
     /// <param name="dataKey">String key for the data you want.</param>
     /// <param name="locale">Optonal locale. By default it uses the current one from the <see cref="TranslationServer"/>.</param>
     /// <returns></returns>
-    public static Variant? GetExtraData( string dataKey, string locale = null )
+    public static Variant? GetExtraData( string dataKey, string? locale = null )
     {
         locale ??= TranslationServer.GetLocale();
         if ( !ExtraData.TryGetValue( locale, out var dataDict ) )
