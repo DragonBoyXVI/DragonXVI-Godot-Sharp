@@ -59,9 +59,11 @@ public abstract partial class TranslationImporter : GodotObject
 	}
 	
 	/// <summary>
-    /// Shoddy asf generic but yk what it works.
+    /// Takes a key/value pair and returns a Translation object with the strings added to it as messages.
+	/// Any non string messages will get stored in the extra data dict, if one is provided.
 	/// 
-	/// todo make this the standard func and make the godot one route into this.
+	/// Please note that, even though the extra dict inst marked as an out, its meant to be used as one. Its simply omitted for use in GDScript.
+	/// This does infact work. Even in GDScript.
     /// </summary>
     /// <param name="dict">The key/value structure to parse.</param>
     /// <param name="extraDataDict">The key/value structure to store extra data in.</param>
@@ -92,12 +94,7 @@ public abstract partial class TranslationImporter : GodotObject
 		return translation;
 	}
     /// <summary>
-	/// GDSCRIPT VER
-    /// This takes a Godot Dictionary and returns a Translation object with the strings added to it as messages.
-	/// All keys in the dict will be cast to strings, and any values that arent strings will be stored in the extra dict.
-	/// 
-	/// Please note that, even though the extra dict inst marked as an out, its meant to be used as one. Its simply omitted for use in GDScript.
-	/// This does infact work. Even in GDScript.
+	/// GDScript safe version.
     /// </summary>
     /// <param name="dict">The dict to parse.</param>
     /// <param name="extraDataDict">The dict to store extra data in.</param>
