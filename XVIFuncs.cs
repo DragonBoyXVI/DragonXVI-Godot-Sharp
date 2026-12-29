@@ -68,4 +68,20 @@ public abstract partial class XVIFuncs : GodotObject
 	{
 		DisablePropertyByList( property, list );
 	}
+
+    /// <summary>
+    /// Turns a resource into a json string, ready to be stored as you wish.
+	/// Only stores exported variables.
+    /// </summary>
+    /// <param name="resource">The resource to get variables from.</param>
+    /// <param name="includeMetadata">If true, metadata properties are included. This includes script uids.</param>
+    /// <param name="useDefaultBlacklist">If true, a default blacklist is used. Includesn the script, and resource_* properties.</param>
+    /// <param name="extendedBlacklist">An extended blacklist. Just put the name of the property you wish to ignore in here.</param>
+    /// <returns></returns>
+    public static string ExtractJsonFromReource( Resource resource, bool includeMetadata = false, bool useDefaultBlacklist = true, string[]? extendedBlacklist = null )
+	{
+		Dictionary jsonDict = [];
+		
+		return Json.Stringify( jsonDict );
+	}
 }
