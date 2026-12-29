@@ -1,6 +1,6 @@
 using Godot;
 
-namespace DragonXVI.XVIGodot;
+namespace DragonXVI.XVIGodot.PropertyStripping;
 
 
 /// <summary>

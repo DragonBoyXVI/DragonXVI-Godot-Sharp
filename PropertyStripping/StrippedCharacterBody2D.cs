@@ -1,8 +1,7 @@
-using System.Linq;
 using Godot;
 using Godot.Collections;
 
-namespace DragonXVI.XVIGodot;
+namespace DragonXVI.XVIGodot.PropertyStripping;
 
 /// <summary>
 /// <para>A character body with some properties disabled, so they can be enabled in code instead.</para>

@@ -1,4 +1,5 @@
 using System.Linq;
+using DragonXVI.XVIGodot.PropertyStripping;
 using Godot;
 using Godot.Collections;
 
@@ -8,7 +9,7 @@ namespace DragonXVI.XVIGodot.Timers;
 /// Base custom timer class.
 /// </summary>
 [Tool, GlobalClass]
-public abstract partial class XVITimer : Godot.Timer, IStrippedNode<XVITimer>
+public abstract partial class XVITimer : Timer, IStrippedNode<XVITimer>
 {
     public static string[] GetDisabledPropertyNames()
     {
