@@ -1,0 +1,11 @@
+
+
+## My Csharp function doesnt show up in GDScript?
+Godot determines what can be called in gdscript based on its parameters and return types.
+All parameters must be variant types, and the return cannot be marked nullable.
+If it must be usable in gdscript and can return null. Do so in a non nullable marked variant.
+(This doesnt apply if the return is an object type, nullable is allowed then.)
+Godot also does not care if an argument is nullable, and it will always demand that the argument gets filled. Even if it has a default in csharp.
+Godot DOES care if an argument is marked as an "out."
+
+Youll know that godot accepts it when it has references despite not being used anywhere.

@@ -1,11 +1,14 @@
+using System.Diagnostics;
 using Godot;
+using Godot.Collections;
 
 namespace DragonXVI.XVIGodot;
 
 /// <summary>
 /// Utility class that holds helpful godot specific functions.
 /// </summary>
-public static class XVIFuncs
+[GlobalClass, Tool]
+public abstract partial class XVIFuncs : GodotObject
 {
     /// <summary>
     /// Sets all node processes that have a "SetProcess" method.
@@ -24,4 +27,22 @@ public static class XVIFuncs
         node.SetProcessUnhandledInput(enabled);
         node.SetProcessUnhandledKeyInput(enabled);
     }
+
+    /// <summary>
+    /// Reads the contents of a file and returns it as a variant.
+	/// Can return null.
+    /// </summary>
+    /// <param name="filePath">Godot friendly path to the file.</param>
+    /// <returns></returns>
+    public static Variant ReadFileAsVariant( string filePath )
+	{
+		Debug.Assert( FileAccess.FileExists( filePath ), $"Bad file path or file doesnt exist: {filePath}" );
+		FileAccess? file = FileAccess.Open( filePath, FileAccess.ModeFlags.Read );
+		Debug.Assert( file is not null, $"File at {filePath} cannot be opened. {FileAccess.GetOpenError()}" );
+		var fileString = file.GetAsText();
+		file.Close();
+		file.Dispose();
+		
+		return Json.ParseString( fileString );
+	}
 }

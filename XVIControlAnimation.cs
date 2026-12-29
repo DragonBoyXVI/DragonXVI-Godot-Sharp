@@ -6,7 +6,8 @@ namespace DragonXVI.XVIGodot;
 /// Extremely simple "out of the box" style ui animations.
 /// Meant to be something quick and dirty to use for prototyping.
 /// </summary>
-public static class XVIControlAnimation
+[GlobalClass, Tool]
+public abstract partial class XVIControlAnimation : GodotObject
 {
     
 
