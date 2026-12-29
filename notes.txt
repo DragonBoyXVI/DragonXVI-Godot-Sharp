@@ -9,3 +9,6 @@ Godot also does not care if an argument is nullable, and it will always demand t
 Godot DOES care if an argument is marked as an "out."
 
 Youll know that godot accepts it when it has references despite not being used anywhere.
+
+WARNING: Godot does NOT understand overloads. If you have a gdcript safe overload, name it differenr from the overloaded function.
+Otherwise the program will crash with no error.

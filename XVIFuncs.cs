@@ -64,8 +64,8 @@ public abstract partial class XVIFuncs : GodotObject
 	/// <summary>
 	/// GDscript safe version.
 	/// </summary>
-	public static void DisablePropertyByList( Dictionary property, string[] list )
+	public static void DisablePropertyByListGD( Dictionary property, string[] list )
 	{
-		DisablePropertyByList( property, (IEnumerable<string>)list );
+		DisablePropertyByList( property, list );
 	}
 }
