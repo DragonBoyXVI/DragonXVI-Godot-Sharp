@@ -1,4 +1,6 @@
+using System.Collections.Generic;
 using System.Diagnostics;
+using System.Linq;
 using Godot;
 using Godot.Collections;
 
@@ -44,5 +46,26 @@ public abstract partial class XVIFuncs : GodotObject
 		file.Dispose();
 		
 		return Json.ParseString( fileString );
+	}
+	
+    /// <summary>
+    /// If the name of the property is in the provided list, its usage flags are set to none.
+	/// If you dont understand, look at how stripped nodes use it.
+    /// </summary>
+    /// <param name="property"></param>
+    /// <param name="list"></param>
+    public static void DisablePropertyByList( Dictionary property, IEnumerable<string> list )
+	{
+		if ( list.Contains( (string)property[ Property.Name ] ) )
+		{
+			property[ Property.Usage ] = (long)PropertyUsageFlags.None;
+		}
+	}
+	/// <summary>
+	/// GDscript safe version.
+	/// </summary>
+	public static void DisablePropertyByList( Dictionary property, string[] list )
+	{
+		DisablePropertyByList( property, (IEnumerable<string>)list );
 	}
 }

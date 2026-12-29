@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Linq;
 using Godot;
 
 namespace DragonXVI.XVIGodot.TranslationSystem;
@@ -59,6 +58,7 @@ public abstract partial class TranslationImporter : GodotObject
 	}
 
     /// <summary>
+	/// GDSCRIPT VER
     /// This takes a Godot Dictionary and returns a Translation object with the strings added to it as messages.
 	/// All keys in the dict will be cast to strings, and any values that arent strings will be stored in the extra dict.
 	/// 
@@ -67,7 +67,7 @@ public abstract partial class TranslationImporter : GodotObject
     /// </summary>
     /// <param name="dict">The dict to parse.</param>
     /// <param name="extraDataDict">The dict to store extra data in.</param>
-    /// <returns></returns>
+    /// <returns>Filled out translation object.</returns>
     public static Translation? ParseDictToTranslation( Godot.Collections.Dictionary dict, Godot.Collections.Dictionary? extraDataDict = null )
 	{
 		extraDataDict ??= [];
@@ -100,7 +100,7 @@ public abstract partial class TranslationImporter : GodotObject
     /// </summary>
     /// <param name="dict">The key/value structure to parse.</param>
     /// <param name="extraDataDict">The key/value structure to store extra data in.</param>
-    /// <returns></returns>
+    /// <returns>Filled out translation object.</returns>
     public static Translation? ParseDictToTranslation( IDictionary<Variant, Variant> dict, IDictionary<string, Variant>? extraDataDict = null )
 	{
 		Godot.Collections.Dictionary mainDict = [];

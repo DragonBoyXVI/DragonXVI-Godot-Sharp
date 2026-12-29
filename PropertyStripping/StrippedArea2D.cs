@@ -41,17 +41,12 @@ public abstract partial class StrippedArea2D : Area2D, IStrippedNode<StrippedAre
             return;
         }
     }
-    public override void _ValidateProperty( Dictionary property ) {
-        var disabled = GetDisabledPropertyNames();
-        if ( disabled.Contains( (string)property[ Property.Name ] ) ) {
-            property[ Property.Usage ] = (long)PropertyUsageFlags.None;
-        }
-    }
+	public override void _ValidateProperty(Dictionary property) => XVIFuncs.DisablePropertyByList(property, GetDisabledPropertyNames());
 
-    /// <summary>
-    /// Runs in the editor only.
-    /// </summary>
-    private void OnChildEnteredTree( Node node ) {
+	/// <summary>
+	/// Runs in the editor only.
+	/// </summary>
+	private void OnChildEnteredTree( Node node ) {
         if ( node is CollisionShape2D shape ) {
             ShapeEnteredTree( shape );
         }

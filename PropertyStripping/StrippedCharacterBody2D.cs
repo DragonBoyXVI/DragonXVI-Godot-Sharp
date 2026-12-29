@@ -30,16 +30,9 @@ public abstract partial class StrippedCharacterBody2D : CharacterBody2D, IStripp
         CollisionLayer = 0;
         CollisionMask = 0;
     }
-    
-    public override void _ValidateProperty(Dictionary property)
-    {
-        string[] disabled = GetDisabledPropertyNames();
-        if (disabled.Contains((string)property[Property.Name]))
-        {
-            property[Property.Usage] = (long)PropertyUsageFlags.None;
-        }
-    }
-    public override void _Ready()
+
+	public override void _ValidateProperty(Dictionary property) => XVIFuncs.DisablePropertyByList(property, GetDisabledPropertyNames());
+	public override void _Ready()
     {
         if (Engine.IsEditorHint())
         {

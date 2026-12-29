@@ -28,16 +28,9 @@ public abstract partial class StrippedStaticBody2D : StaticBody2D, IStrippedNode
         CollisionMask = 0;
         InputPickable = false;
     }
-    
-    public override void _ValidateProperty(Dictionary property)
-    {
-        var disabled = GetDisabledPropertyNames();
-        if (disabled.Contains((string)property[Property.Name]))
-        {
-            property[Property.Usage] = (long)PropertyUsageFlags.None;
-        }
-    }
-    public override void _Ready()
+
+	public override void _ValidateProperty(Dictionary property) => XVIFuncs.DisablePropertyByList(property, GetDisabledPropertyNames());
+	public override void _Ready()
     {
         if (Engine.IsEditorHint())
         {
