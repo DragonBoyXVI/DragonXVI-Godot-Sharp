@@ -69,19 +69,71 @@ public abstract partial class XVIFuncs : GodotObject
 		DisablePropertyByList( property, list );
 	}
 
+	private static readonly string[] defaultBlacklist = [
+		"script",
+		Resource.PropertyName.ResourceLocalToScene,
+		Resource.PropertyName.ResourcePath,
+		Resource.PropertyName.ResourceName,
+		Resource.PropertyName.ResourceSceneUniqueId
+	];
     /// <summary>
     /// Turns a resource into a json string, ready to be stored as you wish.
-	/// Only stores exported variables.
+	/// Only stores exported variables, and ignores any and all object refrences.
     /// </summary>
     /// <param name="resource">The resource to get variables from.</param>
     /// <param name="includeMetadata">If true, metadata properties are included. This includes script uids.</param>
     /// <param name="useDefaultBlacklist">If true, a default blacklist is used. Includesn the script, and resource_* properties.</param>
     /// <param name="extendedBlacklist">An extended blacklist. Just put the name of the property you wish to ignore in here.</param>
-    /// <returns></returns>
+    /// <returns>Stringified resource.</returns>
     public static string ExtractJsonFromReource( Resource resource, bool includeMetadata = false, bool useDefaultBlacklist = true, string[]? extendedBlacklist = null )
 	{
-		Dictionary jsonDict = [];
+		Godot.Collections.Dictionary<string, string> jsonDict = [];
+		
+		var propertyList = resource.GetPropertyList();
+		foreach (var property in propertyList)
+		{
+			string propertyName = (string)property[ Property.Name ];
+			
+			if ( propertyName.StartsWith( "metadata" ) )
+			{
+				if ( !includeMetadata ) continue;
+			}
+			if ( extendedBlacklist is not null && extendedBlacklist.Contains( propertyName ) )
+			{
+				continue;
+			}
+			if ( useDefaultBlacklist )
+			{
+				if ( defaultBlacklist.Contains( propertyName ) ) continue;
+			}
+			
+			Variant propertyValue = resource.Get( propertyName );
+			Variant.Type propertyType = propertyValue.VariantType;
+			
+			if ( propertyType == Variant.Type.Nil ) continue;
+			if ( propertyType == Variant.Type.Object ) continue;
+			jsonDict[ propertyName ] = GD.VarToStr( propertyValue );
+		}
 		
 		return Json.Stringify( jsonDict );
+	}
+    /// <summary>
+    /// Takes a json string and tries to fill out its properteis using it.
+	/// This doesnt check if a value exists or not in the resource, however they should be ignored,
+	/// unless Godot changes how "set" works.
+    /// </summary>
+    /// <param name="resource">The resource to fill out.</param>
+    /// <param name="jsonString">The string to parse.</param>
+    public static void FillResourceFromJson( Resource resource, string jsonString )
+	{
+		Variant jsonParsedData = Json.ParseString( jsonString );
+		Debug.Assert( jsonParsedData.VariantType != Variant.Type.Nil, "Json could not be parsed!" );
+		Debug.Assert( jsonParsedData.VariantType == Variant.Type.Dictionary, $"Json is expected to be of type Dictionary, but is actually of type {jsonParsedData.VariantType}" );
+		
+		Dictionary propertyDicts = (Dictionary)jsonParsedData;
+		foreach (var entry in propertyDicts)
+		{
+			resource.Set( (string)entry.Key, GD.StrToVar( (string)entry.Value ) );
+		}
 	}
 }
