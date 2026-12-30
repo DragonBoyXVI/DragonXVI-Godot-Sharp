@@ -9,10 +9,10 @@ namespace DragonXVI.XVIGodot;
 [GlobalClass, Tool]
 public partial class HealthUpdate : RefCounted
 {
-	HealthUpdate() {
-		InternalHealthUpdate = new HealthUpdateEventArgs();
+	public HealthUpdate() {
+		InternalHealthUpdate = new();
 	}
-	HealthUpdate( HealthUpdateEventArgs healthUpdate )
+	public HealthUpdate( HealthUpdateEventArgs healthUpdate )
 	{
 		InternalHealthUpdate = healthUpdate;
 	}
