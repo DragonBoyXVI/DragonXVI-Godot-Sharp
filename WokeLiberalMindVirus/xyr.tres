@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Pronouns" format=3 uid="uid://dujd20ax3n1f1"]
+
+[ext_resource type="Script" uid="uid://duoj7w6drjenv" path="res://DragonXVI-Godot-Sharp/WokeLiberalMindVirus/Pronouns.cs" id="1_3ec2j"]
+
+[resource]
+script = ExtResource("1_3ec2j")
+PronounName = "xe/xem/xyrs"
+Nominative = "xe"
+Accusaive = "xem"
+PronominalPossessive = "xyr"
+PredicativePossessive = "xyrs"
+ReflexivePronoun = "xemself"
+Voacative = "xir"
+metadata/_custom_type_script = "uid://duoj7w6drjenv"

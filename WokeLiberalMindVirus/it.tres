@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Pronouns" format=3 uid="uid://cys5fq2otqce8"]
+
+[ext_resource type="Script" uid="uid://duoj7w6drjenv" path="res://DragonXVI-Godot-Sharp/WokeLiberalMindVirus/Pronouns.cs" id="1_gptef"]
+
+[resource]
+script = ExtResource("1_gptef")
+PronounName = "it/its"
+Nominative = "it"
+Accusaive = "it"
+PronominalPossessive = "its"
+PredicativePossessive = "its"
+ReflexivePronoun = "itself"
+metadata/_custom_type_script = "uid://duoj7w6drjenv"

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Pronouns" format=3 uid="uid://bj74b10koss6r"]
+
+[ext_resource type="Script" uid="uid://duoj7w6drjenv" path="res://DragonXVI-Godot-Sharp/WokeLiberalMindVirus/Pronouns.cs" id="1_nha78"]
+
+[resource]
+script = ExtResource("1_nha78")
+PronounName = "she/her/hers"
+Nominative = "she"
+Accusaive = "her"
+PronominalPossessive = "hers"
+PredicativePossessive = "hers"
+ReflexivePronoun = "herself"
+Voacative = "ma'am"
+metadata/_custom_type_script = "uid://duoj7w6drjenv"

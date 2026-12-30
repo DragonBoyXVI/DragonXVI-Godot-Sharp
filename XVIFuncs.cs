@@ -117,6 +117,7 @@ public abstract partial class XVIFuncs : GodotObject
 		
 		return Json.Stringify( jsonDict );
 	}
+	
     /// <summary>
     /// Takes a json string and tries to fill out its properteis using it.
 	/// This doesnt check if a value exists or not in the resource, however they should be ignored,
@@ -136,4 +137,9 @@ public abstract partial class XVIFuncs : GodotObject
 			resource.Set( (string)entry.Key, GD.StrToVar( (string)entry.Value ) );
 		}
 	}
+	
+	/// <summary>
+	/// Returns a funny quote.
+	/// </summary>
+	public static string GetRandomFunnySplash() => XVIFunny.FunnyQuotes[GD.Randi() % XVIFunny.FunnyQuotes.Length];
 }

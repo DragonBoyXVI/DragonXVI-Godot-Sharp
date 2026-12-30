@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Pronouns" format=3 uid="uid://cmncemie437qh"]
+
+[ext_resource type="Script" uid="uid://duoj7w6drjenv" path="res://DragonXVI-Godot-Sharp/WokeLiberalMindVirus/Pronouns.cs" id="1_x5qiv"]
+
+[resource]
+script = ExtResource("1_x5qiv")
+PronounName = "fae/faer"
+Nominative = "fae"
+Accusaive = "faer"
+PronominalPossessive = "faer"
+PredicativePossessive = "faers"
+ReflexivePronoun = "faerself"
+metadata/_custom_type_script = "uid://duoj7w6drjenv"

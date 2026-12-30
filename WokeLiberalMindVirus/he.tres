@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Pronouns" format=3 uid="uid://sity54ccu4th"]
+
+[ext_resource type="Script" uid="uid://duoj7w6drjenv" path="res://DragonXVI-Godot-Sharp/WokeLiberalMindVirus/Pronouns.cs" id="1_di6ob"]
+
+[resource]
+script = ExtResource("1_di6ob")
+PronounName = "he/him/his"
+Nominative = "he"
+Accusaive = "him"
+PronominalPossessive = "him"
+PredicativePossessive = "his"
+ReflexivePronoun = "himself"
+Voacative = "sir"
+metadata/_custom_type_script = "uid://duoj7w6drjenv"
