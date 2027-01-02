@@ -10,15 +10,16 @@ namespace DragonXVI.XVIGodot.PropertyStripping;
 /// Note that all disabled properties are set to 0.
 /// </summary>
 [Tool, GlobalClass]
-public partial class StrippedRigidBody2d : RigidBody2D, IStrippedNode<StrippedRigidBody2d>
+public partial class StrippedRigidBody2d : RigidBody2D, IStrippedNode
 {
     public static string[] GetDisabledPropertyNames()
     {
         return [
-            PropertyName.CollisionLayer,
-            PropertyName.CollisionMask,
-            PropertyName.CollisionPriority,
-            PropertyName.InputPickable,
+			CollisionObject2D.PropertyName.CollisionLayer,
+			CollisionObject2D.PropertyName.CollisionMask,
+			CollisionObject2D.PropertyName.CollisionPriority,
+			CollisionObject2D.PropertyName.InputPickable,
+            CanvasItem.PropertyName.ZIndex,
         ];
     }
     

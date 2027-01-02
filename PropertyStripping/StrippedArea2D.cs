@@ -8,13 +8,13 @@ namespace DragonXVI.XVIGodot.PropertyStripping;
 /// <para>NOTE: Disabled properties are set to their OFF state. E.g. Monitoring/able is false, and collision layer/mask is 0.</para>
 /// </summary?
 [GlobalClass, Tool]
-public abstract partial class StrippedArea2D : Area2D, IStrippedNode<StrippedArea2D>
+public abstract partial class StrippedArea2D : Area2D, IStrippedNode
 {
     public static string[] GetDisabledPropertyNames()
     {
         return [
-            PropertyName.Monitoring,
-            PropertyName.Monitorable,
+			Area2D.PropertyName.Monitoring,
+			Area2D.PropertyName.Monitorable,
             CollisionObject2D.PropertyName.CollisionLayer,
             CollisionObject2D.PropertyName.CollisionMask,
             CollisionObject2D.PropertyName.InputPickable,

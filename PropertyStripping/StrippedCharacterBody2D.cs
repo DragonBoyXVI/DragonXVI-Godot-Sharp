@@ -11,12 +11,12 @@ namespace DragonXVI.XVIGodot.PropertyStripping;
 /// </para>
 /// </summary>
 [GlobalClass, Tool]
-public abstract partial class StrippedCharacterBody2D : CharacterBody2D, IStrippedNode<StrippedCharacterBody2D>
+public abstract partial class StrippedCharacterBody2D : CharacterBody2D, IStrippedNode
 {
     public static string[] GetDisabledPropertyNames()
     {
         return [
-        PropertyName.MotionMode,
+		CharacterBody2D.PropertyName.MotionMode,
         CollisionObject2D.PropertyName.CollisionLayer,
         CollisionObject2D.PropertyName.CollisionMask,
         CollisionObject2D.PropertyName.InputPickable,

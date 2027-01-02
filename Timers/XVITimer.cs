@@ -9,7 +9,7 @@ namespace DragonXVI.XVIGodot.Timers;
 /// Base custom timer class.
 /// </summary>
 [Tool, GlobalClass]
-public abstract partial class XVITimer : Timer, IStrippedNode<XVITimer>
+public abstract partial class XVITimer : Timer, IStrippedNode
 {
     public static string[] GetDisabledPropertyNames()
     {

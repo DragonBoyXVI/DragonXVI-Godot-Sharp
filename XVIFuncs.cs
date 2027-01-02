@@ -29,6 +29,24 @@ public abstract partial class XVIFuncs : GodotObject
         node.SetProcessUnhandledInput(enabled);
         node.SetProcessUnhandledKeyInput(enabled);
     }
+    /// <summary>
+    /// Sets a nodes Node.ProcessMode to ProcessMode.Inherit or ProcessMode.Disabled.
+    /// </summary>
+    /// <param name="node">The node in question.</param>
+    /// <param name="enabled">If true, set to enabled/inherit. Otherwise disabled.</param>
+    /// <param name="isDeffered">If true, the change is deffered. True by default to prevent phsyics fuckups.</param>
+    public static void SetNodeEnabled( Node node, bool enabled, bool isDeffered = true )
+	{
+		var newMode = enabled ? Node.ProcessModeEnum.Inherit : Node.ProcessModeEnum.Disabled;
+		if ( isDeffered )
+		{
+			node.SetDeferred( Node.PropertyName.ProcessMode, Variant.From( newMode ) );
+		}
+		else
+		{
+			node.ProcessMode = newMode;
+		}
+	}
 
     /// <summary>
     /// Reads the contents of a file and returns it as a variant.
