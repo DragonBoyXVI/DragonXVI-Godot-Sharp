@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Diagnostics;
 using Godot;
 
 namespace DragonXVI.XVIGodot.StateMachining;
@@ -61,9 +62,15 @@ public partial class StateMachineNode : Node{
             return;
         }
         
-        // set up children states
+        foreach ( var child in GetChildren() )
+        {
+            if ( child is StateNode state ) RegisterState( state );
+        }
         
-        // change to initial state if one is set
+        if ( InitialState is not null )
+        {
+            ChangeState( InitialState.Name );
+        }
     }
     
     /// <summary>
@@ -92,11 +99,8 @@ public partial class StateMachineNode : Node{
     /// <param name="stateName">Name of the state to change to.</param>
     public void ChangeState( StringName stateName )
     {
-        if ( !StateCache.TryGetValue( stateName, out StateNode? state ) )
-        {
-            GD.PushError( $"Trying to get invalid state: {stateName}" );
-            return;
-        }
+        Debug.Assert( StateCache.TryGetValue( stateName, out StateNode? state ), $"Trying to get invalid state: {stateName}" );
+        Debug.Assert( state is not null );
         
         if ( CurrentState is not null )
         {

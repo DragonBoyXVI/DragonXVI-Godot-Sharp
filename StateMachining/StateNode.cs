@@ -8,7 +8,6 @@ namespace DragonXVI.XVIGodot.StateMachining;
 [GlobalClass, Tool, Icon("res://DragonXVI-Godot-Sharp/StateMachining/sm_text.tres")]
 public abstract partial class StateNode : Node
 {
-
     /// <summary>
     /// Emitted to tell the parent StateMachineNode to change states.
     /// </summary>
